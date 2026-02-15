@@ -11,6 +11,8 @@
             --text-color: #e0e0e0;
             --accent-color: #d4af37; /* Dourado Sutil */
             --secondary-bg: #1e1e1e;
+            --cafe-color: #8B4513; /* Marrom Café */
+            --pet-color: #4682B4;  /* Azul Pet */
         }
 
         body {
@@ -19,18 +21,52 @@
             background-color: var(--bg-color);
             color: var(--text-color);
             overflow-x: hidden;
+            scroll-behavior: smooth;
         }
 
-        /* Título Elegante */
         h1, h2, h3 {
             font-family: 'Cormorant Garamond', serif;
             font-weight: 600;
         }
 
-        /* Hero Section (A primeira impressão) */
+        /* --- NOVO: BARRA DE NAVEGAÇÃO DO ECOSSISTEMA --- */
+        .hub-nav {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .hub-btn {
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.3);
+            color: white;
+            padding: 10px 20px;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-decoration: none;
+            transition: 0.4s;
+            text-transform: uppercase;
+        }
+
+        .hub-btn:hover {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
+        }
+
+        .hub-btn.active {
+            background-color: var(--accent-color);
+            color: black;
+            border-color: var(--accent-color);
+            font-weight: bold;
+        }
+
+        /* Hero Section */
         header {
-            height: 90vh;
-            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.7)), 
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.8)), 
                         url('https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1350&q=80');
             background-size: cover;
             background-position: center;
@@ -43,23 +79,23 @@
         }
 
         .brand-name {
-            font-size: 4rem;
+            font-size: clamp(2.5rem, 8vw, 4rem);
             margin: 0;
-            letter-spacing: 5px;
+            letter-spacing: 10px;
             color: white;
             border: 2px solid white;
             padding: 20px 40px;
+            margin-bottom: 20px;
         }
 
         .tagline {
             font-size: 1.2rem;
-            margin-top: 20px;
             font-weight: 300;
             color: #bbb;
+            margin-bottom: 30px;
         }
 
         .cta-button {
-            margin-top: 40px;
             padding: 15px 35px;
             background-color: var(--accent-color);
             color: #000;
@@ -75,7 +111,7 @@
             transform: translateY(-3px);
         }
 
-        /* Sobre o Espaço */
+        /* Seções Gerais */
         section {
             padding: 80px 20px;
             max-width: 1000px;
@@ -89,7 +125,7 @@
             color: #ccc;
         }
 
-        /* Serviços com Cards Escuros */
+        /* Grid de Serviços */
         .services-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -106,6 +142,7 @@
 
         .service-card:hover {
             border-color: var(--accent-color);
+            transform: translateY(-5px);
         }
 
         .service-card h3 {
@@ -113,7 +150,7 @@
             font-size: 1.8rem;
         }
 
-        /* Rodapé / Contato */
+        /* Rodapé */
         footer {
             background-color: var(--secondary-bg);
             padding: 50px 20px;
@@ -145,48 +182,19 @@
 <body>
 
     <header>
+        <nav class="hub-nav">
+            <a href="#beleza" class="hub-btn active">💄 Espaço Beleza</a>
+            <a href="#cafeteria" class="hub-btn">☕ Cafeteria</a>
+            <a href="#petshop" class="hub-btn">🐾 Petshop</a>
+        </nav>
+
         <h1 class="brand-name">STUDIO M</h1>
         <p class="tagline">Beleza. Arte. Identidade.</p>
         <a href="https://wa.me/5551999999999" class="cta-button">Agendar Horário</a>
     </header>
 
-    <section>
+    <section id="beleza">
         <h2 style="font-size: 2.5rem;">O Seu Refúgio Urbano</h2>
         <p class="about-text">
             Mais do que um salão, o Studio M é um espaço de transformação. 
-            Com uma atmosfera moderna e acolhedora no coração de São Leopoldo, 
-            unimos técnicas internacionais com a sua essência única.
-        </p>
-    </section>
-
-    <section>
-        <h2 style="font-size: 2.5rem; color: var(--accent-color);">Nossos Serviços</h2>
-        <div class="services-grid">
-            <div class="service-card">
-                <h3>Hair Stylist</h3>
-                <p>Cortes visagistas, coloração premium e tratamentos capilares profundos.</p>
-            </div>
-            <div class="service-card">
-                <h3>Makeup</h3>
-                <p>Maquiagem social e artística para realçar sua beleza natural.</p>
-            </div>
-            <div class="service-card">
-                <h3>Nails & Spa</h3>
-                <p>Manicure de alta precisão e rituais de relaxamento para mãos e pés.</p>
-            </div>
-        </div>
-    </section>
-
-    <footer>
-        <h3 style="color:white;">STUDIO M</h3>
-        <p class="address">
-            R. Independência, 1533 - Centro<br>
-            São Leopoldo - RS
-        </p>
-        <p style="color: #666; font-size: 0.9rem;">© 2026 Studio M. Todos os direitos reservados.</p>
-    </footer>
-
-    <a href="https://wa.me/5551999999999" class="whatsapp-float">📱</a>
-
-</body>
-</html>
+            Com uma atmosfera moderna e acolhedora no
